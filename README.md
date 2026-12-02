@@ -190,24 +190,6 @@ secrets、.env、work、outputs、dist 都被镜像构建白名单排除。BOT_T
 
 这些自动测试不等同于真实 Telegram 收发或 X 线上提取验证。实际联调还需配置 token，并使用实际贴文测试。X 页面/API 变动时可能需要更新 yt-dlp、重新构建镜像。
 
-## 源码结构
-
-- src/tg_gifbot/config.py：环境变量、限制及运行依赖检查。
-- src/tg_gifbot/urls.py：贴文链接识别与规范化。
-- src/tg_gifbot/process.py：可超时、可取消的子进程执行。
-- src/tg_gifbot/media.py：X 提取、CDN 下载、媒体检查、GIF 和预览生成。
-- src/tg_gifbot/bot.py：Telegram 命令、授权、任务队列、文件回传、日志脱敏。
-- src/tg_gifbot/__main__.py：运行、配置检查和 FFmpeg 自检入口。
-- tests：不使用真实账号的自动测试。
-- Dockerfile / compose.yaml：镜像构建及常驻运行配置。
-- scripts/build-image.sh：构建并导出单一架构的部署镜像。
-- WORK_LOG.md：跨 Codex 实例的进度及验证记录。
-- work、outputs：之前的环境测试和当前验证记录；不进入生产镜像。
-
-运行临时数据位于 Compose 的 bot-data Docker volume，属于目标 Docker 主机的数据目录。项目目录与 Docker 数据目录彼此独立；移动源码或导出文件不会自动迁移 Docker 镜像、容器或数据卷。
-
-任务队列保存在内存中。服务停止、崩溃或主机断电后，未完成任务需要重新提交。临时目录在正常异常处理及取消时清理；进程被强制杀死时可能残留文件，管理员可在确认没有活动任务后清理 bot-data 中的 job-* 目录。同一个 token 仅运行一个 bot 实例。
-
 ## 上游文档
 
 - Telegram Bot API：https://core.telegram.org/bots/api
