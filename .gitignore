@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+secrets/
+cookies*.txt
+data/
+dist/
+work/
+outputs/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+WORK_LOG.md

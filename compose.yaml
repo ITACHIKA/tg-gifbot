@@ -1,0 +1,34 @@
+services:
+  bot:
+    image: tg-gifbot:0.1.0
+    build:
+      context: .
+    env_file:
+      - .env
+    restart: unless-stopped
+    init: true
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    volumes:
+      - bot-data:/data
+      # Optional: mount cookies/token files, and configure the matching *_FILE variable.
+      # The container's UID 10001 must be able to read the files.
+      # - ./secrets:/run/secrets:ro
+    mem_limit: 768m
+    cpus: 2
+    pids_limit: 128
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  bot-data:

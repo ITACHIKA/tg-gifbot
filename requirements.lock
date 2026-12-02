@@ -1,0 +1,11 @@
+# Versions installed and tested for this release; rebuild after changing these.
+python-telegram-bot[socks]==22.8
+httpx[socks]==0.28.1
+yt-dlp==2026.10.26
+anyio==4.16.0
+certifi==2026.11.20
+h11==0.16.0
+httpcore==1.0.9
+idna==3.20
+typing_extensions==4.16.0
+socksio==1.0.0

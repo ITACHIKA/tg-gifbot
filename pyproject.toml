@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tg-gifbot"
+version = "0.1.0"
+description = "Private Telegram bot that converts X post media into real GIF files"
+requires-python = ">=3.11"
+dependencies = [
+    "python-telegram-bot[socks]==22.8",
+    "httpx[socks]==0.28.1",
+    "yt-dlp==2026.10.26",
+]
+
+[project.scripts]
+tg-gifbot = "tg_gifbot.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
